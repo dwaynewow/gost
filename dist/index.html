@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ланкон — гостиница 3 звезды с баней, рестораном и автомойкой. Подберите номер по датам поездки.">
+  <meta name="theme-color" content="#1f3028">
+  <title>Ланкон — гостиница 3 звезды</title>
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top" id="top">
+  <div class="shell head">
+    <a class="brand" href="#top" aria-label="Ланкон, главная"><img src="media/mark.svg" alt="" width="39" height="39"><span>ЛАНКОН<small>ГОСТИНИЦА</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav id="nav" aria-label="Основная навигация"><a href="#about">О гостинице</a><a href="#rooms">Номера</a><a href="#banya">Баня</a><a href="#restaurant">Ресторан</a><a href="#carwash">Автомойка</a></nav>
+    <a class="btn outline head-book" href="#booking">Забронировать</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="media/hotel.webp" alt="" fetchpriority="high">
+    <div class="shell hero-content">
+      <div class="stars" aria-label="Три звезды">✦ ✦ ✦</div>
+      <h1 id="hero-title">Гостиница<br>«Ланкон»</h1>
+      <p>Остановитесь с комфортом.<br>Отдохните перед новой дорогой.</p>
+    </div>
+  </section>
+  <div class="shell booking-shell" id="booking">
+    <form class="booking" id="search" aria-label="Подбор номера">
+      <label class="field"><span>Заезд</span><input id="arrival" type="date" required></label>
+      <label class="field"><span>Выезд</span><input id="departure" type="date" required></label>
+      <label class="field"><span>Гости</span><select id="guests"><option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option></select></label>
+      <button class="btn green search-btn" type="submit">Подобрать номер</button>
+    </form>
+  </div>
+  <section id="about" class="intro shell">
+    <div class="intro-title"><span class="rule"></span><h2>Место для отдыха<br>в пути</h2></div>
+    <div class="intro-copy"><p>«Ланкон» — трёхзвёздочная гостиница. Здесь можно остановиться на ночь, поужинать в ресторане, отдохнуть в бане и помыть машину перед отъездом.</p><small>Фотографии на сайте иллюстративные.</small></div>
+  </section>
+  <section id="rooms" class="rooms">
+    <div class="shell">
+      <div class="section-head">
+        <h2 tabindex="-1" id="room-title">Номера</h2>
+        <p>Категории и вместимость приведены для демонстрации бронирования.</p>
+      </div>
+      <div class="result" id="result" hidden><p id="result-copy" role="status"></p><button class="text-btn" id="reset" type="button">Показать все номера</button></div>
+      <div class="room-grid">
+        <article class="room" data-room="standard"><img src="media/standard.webp" alt="Пример интерьера стандартного номера" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Стандарт</h3><p>До 2 гостей · Двуспальная кровать</p><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
+        <article class="room" data-room="comfort"><img src="media/comfort.webp" alt="Пример интерьера номера комфорт" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Комфорт</h3><p>До 2 гостей · Кровать и зона отдыха</p><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
+        <article class="room" data-room="family"><img src="media/family.webp" alt="Пример интерьера семейного номера" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Семейный</h3><p>До 4 гостей · Кровать и диван</p><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="services shell" id="services">
+    <div class="section-head"><h2>К услугам гостей</h2></div>
+    <div class="service-grid">
+      <article class="service" id="banya"><img src="media/banya.webp" alt="Деревянная парная" loading="lazy" width="510" height="510"><h3>Баня</h3><p>Согрейтесь в парной и отдохните после дороги.</p></article>
+      <article class="service" id="restaurant"><img src="media/restaurant.webp" alt="Столик в зале ресторана" loading="lazy" width="510" height="510"><h3>Ресторан</h3><p>Загляните на обед или проведите вечер за ужином.</p></article>
+      <article class="service" id="carwash"><img src="media/carwash.webp" alt="Автомобиль в моечном боксе" loading="lazy" width="510" height="510"><h3>Автомойка</h3><p>Помойте машину во время остановки в гостинице.</p></article>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="shell foot">
+    <a class="brand" href="#top" aria-label="Ланкон, наверх"><img src="media/mark.svg" alt="" width="39" height="39"><span>ЛАНКОН<small>ГОСТИНИЦА</small></span></a>
+    <p>Гостиница 3 звезды</p>
+    <a class="btn outline" href="#booking">Подобрать номер</a>
+  </div>
+</footer>
+<dialog id="reservation" aria-labelledby="reservation-title">
+  <div class="dialog-inner">
+    <button type="button" class="close" id="close" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h2 id="reservation-title">Ваше проживание</h2>
+    <p id="summary"></p>
+    <p class="notice">Демонстрация модуля. Вы можете сохранить параметры поездки в этом браузере.</p>
+    <form id="save-form"><button class="btn green" type="submit">Сохранить параметры</button></form>
+    <p id="saved" role="status" hidden></p>
+  </div>
+</dialog>
+</body>
+</html>
