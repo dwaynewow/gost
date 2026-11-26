@@ -165,6 +165,29 @@ serviceDialog.addEventListener('click', event => {
   if (event.target === serviceDialog) serviceDialog.close();
 });
 
+const offerDialog = document.querySelector('#offer-dialog');
+const offerImage = document.querySelector('#offer-dialog-image');
+const offerTitle = document.querySelector('#offer-dialog-title');
+const offerDetails = document.querySelector('#offer-dialog-details');
+
+document.querySelectorAll('[data-offer]').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const offer = trigger.closest('.offer');
+    const image = offer.querySelector('img');
+    offerTitle.textContent = offer.querySelector('h3').textContent;
+    offerImage.src = image.src;
+    offerImage.alt = image.alt;
+    offerDetails.replaceChildren(document.querySelector(`#${trigger.dataset.offer}-offer`).content.cloneNode(true));
+    offerDialog.showModal();
+  });
+});
+
+document.querySelector('#offer-close').addEventListener('click', () => offerDialog.close());
+offerDialog.addEventListener('click', event => {
+  if (event.target === offerDialog) offerDialog.close();
+});
+document.querySelector('.offer-book').addEventListener('click', () => offerDialog.close());
+
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);

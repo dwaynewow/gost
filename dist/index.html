@@ -16,7 +16,7 @@
   <div class="shell head">
     <a class="brand" href="#top" aria-label="Ланкон, главная"><img src="media/mark.svg" alt="" width="39" height="39"><span>ЛАНКОН<small>ГОСТИНИЦА</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
-    <nav id="nav" aria-label="Основная навигация"><a href="#about">О гостинице</a><a href="#rooms">Номера</a><a href="#banya" data-service="banya">Баня</a><a href="#restaurant" data-service="restaurant">Ресторан</a><a href="#carwash" data-service="carwash">Автомойка</a></nav>
+    <nav id="nav" aria-label="Основная навигация"><a href="#about">О гостинице</a><a href="#rooms">Номера</a><a href="#offers">Спецпредложения</a><a href="#banya" data-service="banya">Баня</a><a href="#restaurant" data-service="restaurant">Ресторан</a><a href="#carwash" data-service="carwash">Автомойка</a></nav>
     <a class="btn outline head-book" href="#booking">Забронировать</a>
   </div>
 </header>
@@ -45,13 +45,24 @@
     <div class="shell">
       <div class="section-head">
         <h2 tabindex="-1" id="room-title">Номера</h2>
-        <p>Категории и вместимость приведены для демонстрации бронирования.</p>
+        <p>Площади и оснащение приведены как пример. Уточняйте параметры номера перед бронированием.</p>
       </div>
       <div class="result" id="result" hidden><p id="result-copy" role="status"></p><button class="text-btn" id="reset" type="button">Показать все номера</button></div>
       <div class="room-grid">
-        <article class="room" data-room="standard"><img src="media/standard.webp" alt="Пример интерьера стандартного номера" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Стандарт</h3><p>До 2 гостей · Двуспальная кровать</p><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
-        <article class="room" data-room="comfort"><img src="media/comfort.webp" alt="Пример интерьера номера комфорт" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Комфорт</h3><p>До 2 гостей · Кровать и зона отдыха</p><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
-        <article class="room" data-room="family"><img src="media/family.webp" alt="Пример интерьера семейного номера" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Семейный</h3><p>До 4 гостей · Кровать и диван</p><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
+        <article class="room" data-room="standard"><img src="media/standard.webp" alt="Пример интерьера стандартного номера" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Стандарт</h3><p class="room-spec">20 м² · до 2 гостей · двуспальная кровать</p><ul class="amenities"><li>Бесплатный Wi-Fi</li><li>Телевизор</li><li>Мини-бар</li><li>Собственная ванная</li></ul><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
+        <article class="room" data-room="comfort"><img src="media/comfort.webp" alt="Пример интерьера номера комфорт" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Комфорт</h3><p class="room-spec">27 м² · до 2 гостей · зона отдыха</p><ul class="amenities"><li>Бесплатный Wi-Fi</li><li>Телевизор</li><li>Мини-бар</li><li>Рабочий стол</li></ul><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
+        <article class="room" data-room="family"><img src="media/family.webp" alt="Пример интерьера семейного номера" loading="lazy" width="510" height="510"><div class="room-copy"><h3>Семейный</h3><p class="room-spec">34 м² · до 4 гостей · кровать и диван</p><ul class="amenities"><li>Бесплатный Wi-Fi</li><li>Телевизор</li><li>Мини-бар</li><li>Место для отдыха всей семьёй</li></ul><button class="btn secondary choose" type="button">Выбрать номер</button></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="offers" id="offers">
+    <div class="shell">
+      <div class="section-head"><h2>Специальные предложения</h2><p>Идеи акций для «Ланкона». Сроки, доступность и условия уточняйте при бронировании.</p></div>
+      <div class="offer-grid">
+        <article class="offer"><img src="media/offer-opening.webp" alt="Вечер у входа в гостиницу" loading="lazy" width="440" height="330"><div class="offer-copy"><h3>В честь открытия — 20%</h3><p>Повод познакомиться с гостиницей и выбрать номер для первой поездки.</p><button type="button" class="offer-more" data-offer="opening" aria-haspopup="dialog">Узнать подробнее</button></div></article>
+        <article class="offer"><img src="media/offer-banya.webp" alt="Баня с тёплым освещением" loading="lazy" width="440" height="330"><div class="offer-copy"><h3>Выходные с баней</h3><p>Остановитесь на выходные и добавьте к поездке отдых в парной.</p><button type="button" class="offer-more" data-offer="banya" aria-haspopup="dialog">Узнать подробнее</button></div></article>
+        <article class="offer"><img src="media/offer-breakfast.webp" alt="Завтрак в ресторане" loading="lazy" width="440" height="330"><div class="offer-copy"><h3>Завтрак без спешки</h3><p>Начните день с завтрака в формате шведского стола.</p><button type="button" class="offer-more" data-offer="breakfast" aria-haspopup="dialog">Узнать подробнее</button></div></article>
+        <article class="offer"><img src="media/offer-road.webp" alt="Автомобиль на автомойке" loading="lazy" width="440" height="330"><div class="offer-copy"><h3>Чистый старт</h3><p>Совместите остановку в гостинице с визитом на автомойку.</p><button type="button" class="offer-more" data-offer="road" aria-haspopup="dialog">Узнать подробнее</button></div></article>
       </div>
     </div>
   </section>
@@ -101,5 +112,14 @@
   <p>Пока вы отдыхаете в гостинице, автомобиль можно привести в порядок на автомойке. Это удобно перед выездом или после долгой дороги.</p>
   <p>Доступные услуги, свободное время и стоимость мойки уточняйте у администрации гостиницы.</p>
 </template>
+<dialog id="offer-dialog" class="service-dialog" aria-labelledby="offer-dialog-title">
+  <button type="button" class="close" id="offer-close" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <img id="offer-dialog-image" class="service-dialog-image" alt="" width="700" height="300">
+  <div class="service-dialog-content"><h2 id="offer-dialog-title"></h2><div id="offer-dialog-details"></div><a class="btn green offer-book" href="#booking">Подобрать номер</a></div>
+</dialog>
+<template id="opening-offer"><p>Специальное предложение к открытию гостиницы «Ланкон» — скидка 20% на проживание. Выберите даты поездки и подходящий номер.</p><p>Срок действия, доступность номеров и порядок применения скидки уточняйте перед бронированием.</p></template>
+<template id="banya-offer"><p>Идея для небольшого отдыха: остановиться на выходные и провести время в бане после дороги или прогулки.</p><p>Условия предложения, стоимость и время посещения бани уточняйте у администрации.</p></template>
+<template id="breakfast-offer"><p>Начните утро с завтрака в формате шведского стола в ресторане гостиницы.</p><p>Время завтрака и возможность включить его в проживание уточняйте при бронировании.</p></template>
+<template id="road-offer"><p>Планируйте остановку с пользой: отдых в гостинице, обед в ресторане и визит на автомойку перед отъездом.</p><p>Доступность и стоимость услуг уточняйте у администрации.</p></template>
 </body>
 </html>

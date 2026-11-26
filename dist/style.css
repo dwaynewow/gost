@@ -94,7 +94,18 @@ h2{font-size:clamp(2.6rem,5vw,4.25rem);line-height:1.06}
 .room-copy{padding:22px}
 h3{font-size:clamp(1.65rem,2.7vw,2.2rem);line-height:1.12}
 .room p,.service-desc{color:var(--muted);line-height:1.55;margin-top:10px}
+.amenities{display:grid;gap:5px;list-style:none;margin:17px 0 0;padding:0;color:var(--muted);font-size:.9rem}
+.amenities li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:10px;border-radius:50%;background:#a67b48;vertical-align:middle}
 .room .btn{margin-top:20px}
+.offers{padding-block:83px 89px;background:var(--paper)}
+.offer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.offer{min-width:0;display:flex;flex-direction:column}
+.offer img{display:block;width:100%;aspect-ratio:1.22;object-fit:cover}
+.offer-copy{display:flex;flex-direction:column;align-items:start;flex:1;padding-top:18px}
+.offer h3{font-size:clamp(1.38rem,2.05vw,1.85rem)}
+.offer p{margin-top:10px;line-height:1.55;color:var(--muted);font-size:.95rem}
+.offer-more{margin-top:auto;padding:15px 0 5px;border:0;border-bottom:1px solid var(--ink);background:transparent;text-align:left;font-size:.88rem;font-weight:700;cursor:pointer}
+.offer-more:hover{color:#8a602f;border-color:#8a602f}
 .result{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:18px;border-block:1px solid #c7c3b4}
 .text-btn{padding:6px 0;background:transparent;border:0;text-align:left;text-decoration:underline;text-underline-offset:4px}
 .services{padding-block:90px}
@@ -123,10 +134,11 @@ dialog::backdrop{background:#101b16aa}
 .service-dialog-content{padding:31px 37px 36px}
 .service-dialog-content h2{font-size:clamp(2.25rem,4vw,3.35rem)}
 .service-dialog-content p{max-width:60ch;margin-top:17px;line-height:1.65;color:var(--muted)}
+.offer-book{margin-top:23px}
 @media(max-width:1050px){
   .shell{width:calc(100% - 64px)}
   .head{gap:18px}
-  nav{gap:15px;font-size:.85rem}
+  nav{gap:11px;font-size:.8rem}
   .head-book{padding-inline:13px}
   .field{padding-inline:14px}
 }
@@ -142,6 +154,7 @@ dialog::backdrop{background:#101b16aa}
   .field:nth-child(2){border:0}
   .intro{padding-block:72px;gap:24px}
   .room-grid,.service-grid{gap:14px}
+  .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 18px}
   .room-copy{padding:16px}
   .room p,.service-desc{font-size:.93rem}
 }
@@ -159,9 +172,11 @@ dialog::backdrop{background:#101b16aa}
   .field input,.field select{font-size:1rem}
   .search-btn{padding-inline:7px;font-size:.81rem;min-height:50px}
   .intro{grid-template-columns:1fr;padding-block:56px;gap:20px}
-  .rooms,.services{padding-block:54px}
+  .rooms,.services,.offers{padding-block:54px}
   .section-head{display:grid;gap:14px;margin-bottom:25px}
   .room-grid,.service-grid{grid-template-columns:1fr;gap:27px}
+  .offer-grid{grid-template-columns:1fr;gap:35px}
+  .offer img{aspect-ratio:1.5}
   .room img,.service img{aspect-ratio:1.55}
   .foot{padding-block:28px;flex-wrap:wrap;gap:19px}
   .foot p{font-size:.88rem}
