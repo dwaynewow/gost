@@ -16,7 +16,7 @@
   <div class="shell head">
     <a class="brand" href="#top" aria-label="Ланкон, главная"><img src="media/mark.svg" alt="" width="39" height="39"><span>ЛАНКОН<small>ГОСТИНИЦА</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
-    <nav id="nav" aria-label="Основная навигация"><a href="#about">О гостинице</a><a href="#rooms">Номера</a><a href="#banya">Баня</a><a href="#restaurant">Ресторан</a><a href="#carwash">Автомойка</a></nav>
+    <nav id="nav" aria-label="Основная навигация"><a href="#about">О гостинице</a><a href="#rooms">Номера</a><a href="#banya" data-service="banya">Баня</a><a href="#restaurant" data-service="restaurant">Ресторан</a><a href="#carwash" data-service="carwash">Автомойка</a></nav>
     <a class="btn outline head-book" href="#booking">Забронировать</a>
   </div>
 </header>
@@ -58,9 +58,9 @@
   <section class="services shell" id="services">
     <div class="section-head"><h2>К услугам гостей</h2></div>
     <div class="service-grid">
-      <article class="service" id="banya"><img src="media/banya.webp" alt="Деревянная парная" loading="lazy" width="510" height="510"><h3>Баня</h3><p>Согрейтесь в парной и отдохните после дороги.</p></article>
-      <article class="service" id="restaurant"><img src="media/restaurant.webp" alt="Столик в зале ресторана" loading="lazy" width="510" height="510"><h3>Ресторан</h3><p>Загляните на обед или проведите вечер за ужином.</p></article>
-      <article class="service" id="carwash"><img src="media/carwash.webp" alt="Автомобиль в моечном боксе" loading="lazy" width="510" height="510"><h3>Автомойка</h3><p>Помойте машину во время остановки в гостинице.</p></article>
+      <article class="service" id="banya"><button class="service-trigger" type="button" data-service="banya" aria-haspopup="dialog"><img src="media/banya.webp" alt="Деревянная парная" loading="lazy" width="510" height="510"><span class="service-title">Баня</span><span class="service-desc">Согрейтесь в парной и отдохните после дороги.</span><span class="service-more">Подробнее о бане</span></button></article>
+      <article class="service" id="restaurant"><button class="service-trigger" type="button" data-service="restaurant" aria-haspopup="dialog"><img src="media/restaurant.webp" alt="Столик в зале ресторана" loading="lazy" width="510" height="510"><span class="service-title">Ресторан</span><span class="service-desc">Завтрак со шведским столом, обед и ужин.</span><span class="service-more">Подробнее о ресторане</span></button></article>
+      <article class="service" id="carwash"><button class="service-trigger" type="button" data-service="carwash" aria-haspopup="dialog"><img src="media/carwash.webp" alt="Автомобиль в моечном боксе" loading="lazy" width="510" height="510"><span class="service-title">Автомойка</span><span class="service-desc">Помойте машину во время остановки в гостинице.</span><span class="service-more">Подробнее об автомойке</span></button></article>
     </div>
   </section>
 </main>
@@ -81,5 +81,25 @@
     <p id="saved" role="status" hidden></p>
   </div>
 </dialog>
+<dialog id="service-dialog" class="service-dialog" aria-labelledby="service-dialog-title">
+  <button type="button" class="close" id="service-close" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <img id="service-dialog-image" class="service-dialog-image" alt="" width="700" height="300">
+  <div class="service-dialog-content">
+    <h2 id="service-dialog-title"></h2>
+    <div id="service-dialog-details"></div>
+  </div>
+</dialog>
+<template id="banya-details">
+  <p>После дороги приятно сделать паузу и отдохнуть в бане. Парная подойдёт для спокойного вечера перед возвращением в номер.</p>
+  <p>Свободное время, продолжительность посещения и стоимость уточняйте у администрации гостиницы.</p>
+</template>
+<template id="restaurant-details">
+  <p>Утро в «Ланконе» начинается с завтрака в формате шведского стола. Выберите блюда на свой вкус и устройтесь за столиком перед прогулкой или дорогой.</p>
+  <p>В ресторане можно пообедать и поужинать. Актуальное меню, время завтрака и стоимость уточняйте у администрации гостиницы.</p>
+</template>
+<template id="carwash-details">
+  <p>Пока вы отдыхаете в гостинице, автомобиль можно привести в порядок на автомойке. Это удобно перед выездом или после долгой дороги.</p>
+  <p>Доступные услуги, свободное время и стоимость мойки уточняйте у администрации гостиницы.</p>
+</template>
 </body>
 </html>

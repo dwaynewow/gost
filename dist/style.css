@@ -93,13 +93,19 @@ h2{font-size:clamp(2.6rem,5vw,4.25rem);line-height:1.06}
 .room img,.service img{display:block;width:100%;height:auto;aspect-ratio:1.37;object-fit:cover}
 .room-copy{padding:22px}
 h3{font-size:clamp(1.65rem,2.7vw,2.2rem);line-height:1.12}
-.room p,.service p{color:var(--muted);line-height:1.55;margin-top:10px}
+.room p,.service-desc{color:var(--muted);line-height:1.55;margin-top:10px}
 .room .btn{margin-top:20px}
 .result{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:18px;border-block:1px solid #c7c3b4}
 .text-btn{padding:6px 0;background:transparent;border:0;text-align:left;text-decoration:underline;text-underline-offset:4px}
 .services{padding-block:90px}
 .service{scroll-margin-top:20px}
-.service img{margin-bottom:20px;aspect-ratio:1.5}
+.service-trigger{display:block;width:100%;height:100%;padding:0 0 8px;background:transparent;border:0;text-align:left;cursor:pointer}
+.service-trigger img{display:block;aspect-ratio:1.5;margin-bottom:20px;transition:filter .2s}
+.service-trigger:hover img{filter:brightness(.88)}
+.service-title{display:block;font:400 clamp(1.65rem,2.7vw,2.2rem)/1.12 var(--serif);letter-spacing:-.035em}
+.service-desc{display:block}
+.service-more{display:inline-block;margin-top:17px;border-bottom:1px solid currentColor;padding-bottom:3px;font-size:.9rem;font-weight:700}
+.service-trigger:hover .service-more{color:#8a602f}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:125px}
 .foot p{color:#e5d5bd}
 dialog{padding:0;border:0;background:var(--paper);color:var(--ink);width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);box-shadow:0 24px 80px #13201955}
@@ -111,6 +117,12 @@ dialog::backdrop{background:#101b16aa}
 .close:hover{background:#eae2d2}
 .notice{padding:12px 14px;background:#eee8dc;color:var(--muted);font-size:.92rem}
 #save-form{margin-top:20px}
+.service-dialog{width:min(700px,calc(100% - 32px))}
+.service-dialog .close{z-index:1;background:var(--paper)}
+.service-dialog-image{display:block;width:100%;height:clamp(170px,30vw,300px);object-fit:cover}
+.service-dialog-content{padding:31px 37px 36px}
+.service-dialog-content h2{font-size:clamp(2.25rem,4vw,3.35rem)}
+.service-dialog-content p{max-width:60ch;margin-top:17px;line-height:1.65;color:var(--muted)}
 @media(max-width:1050px){
   .shell{width:calc(100% - 64px)}
   .head{gap:18px}
@@ -131,7 +143,7 @@ dialog::backdrop{background:#101b16aa}
   .intro{padding-block:72px;gap:24px}
   .room-grid,.service-grid{gap:14px}
   .room-copy{padding:16px}
-  .room p,.service p{font-size:.93rem}
+  .room p,.service-desc{font-size:.93rem}
 }
 @media(max-width:560px){
   .shell{width:calc(100% - 36px)}
@@ -154,5 +166,6 @@ dialog::backdrop{background:#101b16aa}
   .foot{padding-block:28px;flex-wrap:wrap;gap:19px}
   .foot p{font-size:.88rem}
   .result{align-items:start;flex-direction:column;gap:6px}
+  .service-dialog-content{padding:25px 22px 30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}

@@ -142,6 +142,29 @@ reservation.addEventListener('click', event => {
   if (event.target === reservation) reservation.close();
 });
 
+const serviceDialog = document.querySelector('#service-dialog');
+const serviceImage = document.querySelector('#service-dialog-image');
+const serviceTitle = document.querySelector('#service-dialog-title');
+const serviceDetails = document.querySelector('#service-dialog-details');
+
+document.querySelectorAll('[data-service]').forEach(trigger => {
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    const service = document.querySelector(`#${trigger.dataset.service}`);
+    const image = service.querySelector('img');
+    serviceTitle.textContent = service.querySelector('.service-title').textContent;
+    serviceImage.src = image.src;
+    serviceImage.alt = image.alt;
+    serviceDetails.replaceChildren(document.querySelector(`#${trigger.dataset.service}-details`).content.cloneNode(true));
+    serviceDialog.showModal();
+  });
+});
+
+document.querySelector('#service-close').addEventListener('click', () => serviceDialog.close());
+serviceDialog.addEventListener('click', event => {
+  if (event.target === serviceDialog) serviceDialog.close();
+});
+
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
